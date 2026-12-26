@@ -2,6 +2,8 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+import { cspPlugin } from './build/csp.ts'
+import { pdfDecodersPlugin } from './build/pdfDecoders.ts'
 
 /**
  * Dev-only same-origin CORS proxy. In development the importer chain hits
@@ -97,7 +99,7 @@ function corsDevProxy(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), corsDevProxy()],
+  plugins: [react(), tailwindcss(), corsDevProxy(), cspPlugin(), pdfDecodersPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
